@@ -20,10 +20,9 @@ retry budgets, with Writer-only final output and typed degraded outcomes.
 > `AGENTIC_RAG_URL` is explicitly configured. No model key is required and the default path makes
 > no network call.
 
-**Hosted free path:** [pax-orchestration.vercel.app](https://pax-orchestration.vercel.app)
-opens the same fake-specialist console with no account, API key, or paid model. The hosted
-demo has serverless cold starts and process-local metrics/trace retention: both reset whenever
-Vercel recycles an instance.
+**Hosted free path: offline since November 2026.** `pax-orchestration.vercel.app` served the
+same fake-specialist console with no account, API key, or paid model; the Vercel project is
+paused. The local path below is identical.
 
 The [architecture](docs/architecture.md) and four accepted ADRs make the intended
 authority, Writer-only final rule, budgets, and degraded mode implemented through M2, plus
@@ -64,15 +63,14 @@ python -m mao.replay path/to/export.json   # exit 0 valid schema-1, 2 invalid
 
 Client-side file replay and season **trace packs** are the durable path — not Vercel KV/Postgres
 ([ADR-0006](docs/adr/0006-client-side-file-replay.md), [ADR-0007](docs/adr/0007-policy-as-data.md)).
-Open the [policy console](https://pax-orchestration.vercel.app/ui/policy) for the committed graph
+Open the policy console (`/ui/policy` on a local run) for the committed graph
 and hash. Isolation metrics: [isolation-sim.html](docs/assets/isolation-sim.html) (plumbing label).
 
 ## Run the free path
 
 No API key or hosted provider is used.
 
-Try it immediately at <https://pax-orchestration.vercel.app>, or run the identical path
-locally:
+Run it locally:
 
 ```bash
 python -m venv .venv
@@ -158,7 +156,7 @@ python -m mao.evals.run
 | 12 routing goldens + 2 boundary + 4 chaos cases, billed `$0` | **LIVE** |
 | Ruff + mypy + pytest + evals in empty-key CI | **LIVE** |
 | Non-root Docker image and standalone Compose | **LIVE** |
-| Hosted credential-free console and API | **LIVE** — [`pax-orchestration.vercel.app`](https://pax-orchestration.vercel.app) |
+| Hosted credential-free console and API | **OFFLINE** since November 2026 — `pax-orchestration.vercel.app` (Vercel project paused) |
 | Hosted models, remote-process isolation, multi-agent quality uplift | **PLANNED / not claimed** |
 | Public [`v0.2.0`](https://github.com/pabloalvarez99/multi-agent-orchestration/releases/tag/v0.2.0) GitHub release | **LIVE** |
 | Public [`v0.3.0`](https://github.com/pabloalvarez99/multi-agent-orchestration/releases/tag/v0.3.0) GitHub release | **LIVE** (file replay) |
