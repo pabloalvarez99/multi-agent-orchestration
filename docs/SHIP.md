@@ -7,13 +7,11 @@ Policy loads from `policies/default-v0.3-characterization.json` (ADR-0007). An e
 selected HTTP Research agent can call P2 when `AGENTIC_RAG_URL` is configured and fails closed
 otherwise.
 
-**Hosted free path LIVE:** <https://pax-orchestration.vercel.app>. It runs the deterministic
-fake specialists and spends no model credits. Expect serverless cold starts; metrics and
-retained runs are in-process only and disappear when the instance is recycled.
+**Hosted free path: offline since November 2026.** The Vercel project is paused; run it locally.
 
 ## Try the free path
 
-Open <https://pax-orchestration.vercel.app> or reproduce it locally:
+Run it locally:
 
 ```bash
 python -m venv .venv
@@ -30,7 +28,7 @@ curl http://127.0.0.1:8000/metrics
 | Capability | State | Evidence |
 | --- | --- | --- |
 | Python package and FastAPI process | **LIVE** | package import and app startup |
-| Public Vercel console/API | **LIVE** | [`pax-orchestration.vercel.app`](https://pax-orchestration.vercel.app); root adapter + production smoke |
+| Public Vercel console/API | **OFFLINE** since November 2026 | the Vercel project is paused |
 | `GET /health` | **LIVE** | route and offline test |
 | `POST /v1/tasks` and JSON CLI | **LIVE** | response-shape, OpenAPI, budget, and CLI tests |
 | CI with OpenAI and P2 URL settings empty | **LIVE** | ruff, mypy, pytest, and evals workflow |
