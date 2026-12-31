@@ -12,7 +12,14 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from mao.models import AgentName
 
 REPO_ROOT: Final = Path(__file__).resolve().parents[3]
-DEFAULT_POLICY_PATH: Final = REPO_ROOT / "policies" / "default-v0.3-characterization.json"
+_DEFAULT_POLICY_NAME: Final = "default-v0.3-characterization.json"
+_SOURCE_POLICY: Final = REPO_ROOT / "policies" / _DEFAULT_POLICY_NAME
+# An installed wheel has no checkout around it: the build copies the policy into the package.
+DEFAULT_POLICY_PATH: Final = (
+    _SOURCE_POLICY
+    if _SOURCE_POLICY.is_file()
+    else Path(__file__).resolve().parents[1] / "_policies" / _DEFAULT_POLICY_NAME
+)
 FORBID_RESEARCH_TO_WRITER_PATH: Final = (
     REPO_ROOT / "policies" / "fixtures" / "forbid-research-to-writer.json"
 )
