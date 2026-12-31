@@ -2,8 +2,7 @@
 
 This script demonstrates **policy as data**, isolation chaos, and **client-side durability**
 with deterministic fake specialists. It spends `$0`, needs no API key, and does not evaluate
-model quality. Host only: <https://pax-orchestration.vercel.app> (project `pax-orchestration`,
-never `pax-mao`).
+model quality. Run it on your machine (`uvicorn mao.main:app --port 8000`); the hosted copy is paused.
 
 ## 0–3 min — series placement
 
@@ -16,7 +15,7 @@ Point at v1.0 surfaces: loadable policy, chaos n≥40, isolation sim n=1000, tra
 
 ## 3–8 min — policy document (data)
 
-1. Open <https://pax-orchestration.vercel.app/ui/policy> (or localhost `/ui/policy`).
+1. Open <http://127.0.0.1:8000/ui/policy>.
 2. Show `policy_id=default-v0.3-characterization`, max handoffs/retries, allowed edges, and the
    **policy hash**.
 3. Mention ADR-0007: algorithm stays in code; configuration is a committed JSON document that
@@ -47,14 +46,14 @@ JSON** with the pack file (browser normalizes `pack.trace`).
 ## 18–22 min — recycle honesty + file replay
 
 ```bash
-curl -sS https://pax-orchestration.vercel.app/health
-curl -sS -X POST https://pax-orchestration.vercel.app/v1/tasks \
+curl -sS http://127.0.0.1:8000/health
+curl -sS -X POST http://127.0.0.1:8000/v1/tasks \
   -H "content-type: application/json" \
   -H "x-request-id: demo-day-run" \
   -d '{"task":"Audit retrieval risk","seed":41,"budget":{"max_handoffs":8}}' \
   | tee /tmp/demo-day-task.json
 curl -sS -D - -o /tmp/demo-day-trace.json \
-  https://pax-orchestration.vercel.app/v1/runs/demo-day-run/trace
+  http://127.0.0.1:8000/v1/runs/demo-day-run/trace
 ```
 
 While warm: **Download export JSON**. After recycle / isolate switch, `GET /v1/runs/{id}` is

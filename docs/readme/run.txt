@@ -1,0 +1,26 @@
+$ python -m mao.task --task "Compare hybrid vs dense retrieval" > run.json
+$ jq '{status, stop_reason, result}' run.json
+{
+  "status": "done",
+  "stop_reason": "writer_final",
+  "result": "The task asks for Compare hybrid vs dense retrieval. A comparison must state benefits and limitations of both sides. This answer was composed by the Writer specialist."
+}
+$ jq -r '.trace[] | "\(.sequence)  \(.actor)  \(.event)  \(.payload.recipient // "")"' run.json
+0  orchestrator  task_started  
+1  orchestrator  handoff  research
+2  research  agent_output  critic
+3  orchestrator  decision  critic
+4  research  handoff  critic
+5  critic  agent_output  writer
+6  orchestrator  decision  writer
+7  critic  handoff  writer
+8  writer  agent_output  
+9  orchestrator  decision  
+10  orchestrator  stop  
+
+$ python -m mao.task --task "Audit retrieval risk" --max-handoffs 2 | jq '{status, stop_reason, result}'
+{
+  "status": "budget_exhausted",
+  "stop_reason": "max_handoffs",
+  "result": "The task stopped before Writer could finish because max_handoffs was reached."
+}
