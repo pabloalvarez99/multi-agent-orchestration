@@ -32,6 +32,9 @@ docs = [
 [tool.hatch.build.targets.wheel]
 packages = ["src/mao"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"policies/default-v0.3-characterization.json" = "mao/_policies/default-v0.3-characterization.json"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

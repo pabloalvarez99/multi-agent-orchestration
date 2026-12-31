@@ -25,3 +25,14 @@ jobs:
       - run: mypy src/mao
       - run: pytest -q
       - run: python -m mao.evals.run
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --wait
+      - name: A task runs inside the image
+        run: |
+          curl --fail --silent -X POST http://127.0.0.1:8000/v1/tasks \
+            -H "content-type: application/json" -d '{"task":"Audit retrieval risk"}' \
+            | grep '"status":"done"'
